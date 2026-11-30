@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="de"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Danny Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("js-anim")}</script>
@@ -65,6 +65,10 @@
   .theme-btn:hover { color: var(--accent); background: var(--wash); }
   .theme-btn svg { width: 18px; height: 18px; transition: transform .6s var(--ease); }
   .theme-btn:hover svg { transform: rotate(180deg); }
+  .lang-btn { display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 8px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; letter-spacing: .02em; cursor: pointer; border-radius: 6px; transition: color .25s, background-color .25s; }
+  .lang-btn:hover { color: var(--accent); background: var(--wash); }
+  .lang-btn .on { color: var(--ink); }
+  .lang-btn .sep { font-weight: 400; opacity: .5; }
 
   .hero { position: relative; isolation: isolate; padding-block: 72px 80px; }
   #grid { position: absolute; inset: 0; z-index: -1; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 85% 95% at 28% 38%, #000 25%, transparent 100%); mask-image: radial-gradient(ellipse 85% 95% at 28% 38%, #000 25%, transparent 100%); animation: fade 1.8s .2s ease backwards; }
@@ -201,10 +205,11 @@
   <header class="top">
     <a class="brand" href="#top">Danny</a>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#projekte">Projekte</a>
-      <a href="#werdegang">Werdegang</a>
-      <a href="#faehigkeiten">Fähigkeiten</a>
-      <a href="#kontakt">Kontakt</a>
+      <a href="#projekte" data-en="Projects">Projekte</a>
+      <a href="#werdegang" data-en="Career">Werdegang</a>
+      <a href="#faehigkeiten" data-en="Skills">Fähigkeiten</a>
+      <a href="#kontakt" data-en="Contact">Kontakt</a>
+      <button class="lang-btn" id="langBtn" type="button"><span data-l="de">DE</span><span class="sep" aria-hidden="true">/</span><span data-l="en">EN</span></button>
       <button class="theme-btn" id="themeBtn" type="button" aria-label="Farbschema wechseln" title="Farbschema wechseln">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9"></circle>
@@ -218,54 +223,54 @@
     <div class="hero" id="hero">
       <canvas id="grid" aria-hidden="true"></canvas>
       <h1 aria-label="Danny"><span class="ln" aria-hidden="true"><span class="ch" style="--i:0">D</span><span class="ch" style="--i:1">a</span><span class="ch" style="--i:2">n</span><span class="ch" style="--i:3">n</span><span class="ch" style="--i:4">y</span></span></h1>
-      <p class="role a" style="--n:1">Auszubildender Fachinformatiker für Systemintegration bei Wobcom und Entwickler</p>
-      <p class="intro a" style="--n:2">Ich betreue Linux-Systeme, automatisiere wiederkehrende Aufgaben mit Python und entwickle Roblox-Spiele mit eigener Wirtschaft und Spielerdaten.</p>
+      <p class="role a" style="--n:1" data-en="Apprentice IT specialist for system integration at Wobcom, and developer">Auszubildender Fachinformatiker für Systemintegration bei Wobcom und Entwickler</p>
+      <p class="intro a" style="--n:2" data-en="I look after Linux systems, automate recurring tasks with Python and build Roblox games with their own economy and player data.">Ich betreue Linux-Systeme, automatisiere wiederkehrende Aufgaben mit Python und entwickle Roblox-Spiele mit eigener Wirtschaft und Spielerdaten.</p>
       <div class="actions a" style="--n:3">
-        <a class="btn" href="#projekte">Projekte ansehen
+        <a class="btn" href="#projekte"><span data-en="View projects">Projekte ansehen</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"></path></svg>
         </a>
-        <a class="ulink" href="https://github.com/devdanny21" target="_blank" rel="noopener">GitHub-Profil</a>
+        <a class="ulink" href="https://github.com/devdanny21" target="_blank" rel="noopener" data-en="GitHub profile">GitHub-Profil</a>
       </div>
       <dl class="facts a" style="--n:4">
-        <div><dt>Ort</dt><dd>Wolfsburg</dd></div>
-        <div><dt>Ausbildung</dt><dd><a href="https://wobcom.de" target="_blank" rel="noopener">Wobcom</a></dd></div>
-        <div><dt>Schwerpunkte</dt><dd>Python, Linux, Roblox</dd></div>
+        <div><dt data-en="Location">Ort</dt><dd>Wolfsburg</dd></div>
+        <div><dt data-en="Apprenticeship">Ausbildung</dt><dd><a href="https://wobcom.de" target="_blank" rel="noopener">Wobcom</a></dd></div>
+        <div><dt data-en="Focus">Schwerpunkte</dt><dd>Python, Linux, Roblox</dd></div>
         <div><dt>GitHub</dt><dd><a href="https://github.com/devdanny21" target="_blank" rel="noopener"><span data-count="9">9</span> Repositories</a></dd></div>
       </dl>
     </div>
 
     <section class="sec" id="projekte" aria-labelledby="h-projekte">
-      <h2 id="h-projekte">Projekte</h2>
+      <h2 id="h-projekte" data-en="Projects">Projekte</h2>
       <div>
-        <div class="rv"><h3 class="sub">Eigene Projekte</h3></div>
+        <div class="rv"><h3 class="sub" data-en="My projects">Eigene Projekte</h3></div>
 
         <article class="row item hov rv">
           <div>
             <h3>Don't Get Pushed Off</h3>
-            <p>Roblox-Spiel: ein Battle Royale auf einer schrumpfenden Plattform. Ich habe Spielmechanik, Rangsystem, Schwertkampf, Gamepasses und Robux-Shop, die Speicherung über DataStore sowie eine Oberfläche für Mobile und Konsole gebaut. Das laufende Spiel habe ich direkt im Studio gedebuggt.</p>
+            <p data-en="Roblox game: a battle royale on a shrinking platform. I built the game mechanics, ranking system, sword combat, gamepasses and Robux shop, saving via DataStore, and an interface for mobile and console. I debugged the live game directly in Studio.">Roblox-Spiel: ein Battle Royale auf einer schrumpfenden Plattform. Ich habe Spielmechanik, Rangsystem, Schwertkampf, Gamepasses und Robux-Shop, die Speicherung über DataStore sowie eine Oberfläche für Mobile und Konsole gebaut. Das laufende Spiel habe ich direkt im Studio gedebuggt.</p>
           </div>
           <dl class="meta">
-            <div><dt>Status</dt><dd>Veröffentlicht, Spitze bei <span class="big" data-count="300">300</span> gleichzeitigen Spielern</dd></div>
-            <div><dt>Technik</dt><dd>Luau, Roblox Studio, DataStore</dd></div>
+            <div><dt>Status</dt><dd><span data-en="Released, peak of ">Veröffentlicht, Spitze bei </span><span class="big" data-count="300">300</span><span data-en=" concurrent players"> gleichzeitigen Spielern</span></dd></div>
+            <div><dt data-en="Tech">Technik</dt><dd>Luau, Roblox Studio, DataStore</dd></div>
           </dl>
         </article>
 
         <article class="row item hov rv">
           <div>
             <h3>Kleinanzeigen Snipe Bot</h3>
-            <p>Beobachtet Suchen auf Kleinanzeigen, filtert Teile-Angebote heraus, erkennt Papierstatus und Preisbereich und meldet neue Treffer per Discord. Der Bot merkt sich gesehene Anzeigen und existiert in Varianten für Simson S51 und Honda CB125R. Ich habe ihn als konfigurierbares Produkt verpackt.</p>
+            <p data-en="Watches searches on Kleinanzeigen (a German classifieds site), filters out parts listings, recognizes whether papers are included and the price range, and reports new hits via Discord. The bot remembers ads it has already seen and exists in variants for the Simson S51 and the Honda CB125R. I packaged it as a configurable product.">Beobachtet Suchen auf Kleinanzeigen, filtert Teile-Angebote heraus, erkennt Papierstatus und Preisbereich und meldet neue Treffer per Discord. Der Bot merkt sich gesehene Anzeigen und existiert in Varianten für Simson S51 und Honda CB125R. Ich habe ihn als konfigurierbares Produkt verpackt.</p>
           </div>
           <dl class="meta">
-            <div><dt>Status</dt><dd>Im Betrieb auf Render</dd></div>
-            <div><dt>Technik</dt><dd>Python, Flask, Discord Webhooks</dd></div>
+            <div><dt>Status</dt><dd data-en="Running on Render">Im Betrieb auf Render</dd></div>
+            <div><dt data-en="Tech">Technik</dt><dd>Python, Flask, Discord Webhooks</dd></div>
           </dl>
         </article>
 
         <div class="ghbar rv">
-          <h3 class="sub">Auf GitHub</h3>
+          <h3 class="sub" data-en="On GitHub">Auf GitHub</h3>
           <div class="tabs" id="tabs">
-            <button class="tab" type="button" data-filter="all" aria-pressed="true">Alle <small data-count="9">9</small></button>
-            <button class="tab" type="button" data-filter="own" aria-pressed="false">Eigene <small data-count="3">3</small></button>
+            <button class="tab" type="button" data-filter="all" aria-pressed="true"><span data-en="All">Alle</span> <small data-count="9">9</small></button>
+            <button class="tab" type="button" data-filter="own" aria-pressed="false"><span data-en="Own">Eigene</span> <small data-count="3">3</small></button>
             <button class="tab" type="button" data-filter="fork" aria-pressed="false">Forks <small data-count="6">6</small></button>
             <span class="ind" aria-hidden="true"></span>
           </div>
@@ -275,91 +280,91 @@
           <a class="row item hov repo" data-kind="own" href="https://github.com/devdanny21/devdanny21" target="_blank" rel="noopener">
             <div>
               <h3>devdanny21<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Mein GitHub-Profil mit Stack, Lernzielen und aktuellen Schwerpunkten: Python, Server-Administration, Roblox-Entwicklung und Linux.</p>
+              <p data-en="My GitHub profile with my stack, learning goals and current focus: Python, server administration, Roblox development and Linux.">Mein GitHub-Profil mit Stack, Lernzielen und aktuellen Schwerpunkten: Python, Server-Administration, Roblox-Entwicklung und Linux.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Eigenes Repository</dd></div>
-              <div><dt>Technik</dt><dd>Markdown</dd></div>
+              <div><dt data-en="Type">Art</dt><dd data-en="Own repository">Eigenes Repository</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>Markdown</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="own" href="https://github.com/devdanny21/Dev-Card" target="_blank" rel="noopener">
             <div>
               <h3>Dev-Card<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Persönliche Entwicklerkarte mit Glassmorphism-Design, Hover-Animationen und Links zu GitHub und Projekten.</p>
+              <p data-en="Personal developer card with a glassmorphism design, hover animations and links to GitHub and projects.">Persönliche Entwicklerkarte mit Glassmorphism-Design, Hover-Animationen und Links zu GitHub und Projekten.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Eigenes Repository</dd></div>
-              <div><dt>Technik</dt><dd>HTML, CSS</dd></div>
+              <div><dt data-en="Type">Art</dt><dd data-en="Own repository">Eigenes Repository</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>HTML, CSS</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="own" href="https://github.com/devdanny21/HMTL-Log-in-site" target="_blank" rel="noopener">
             <div>
               <h3>HMTL-Log-in-site<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Schlichte Anmeldeseite mit klarer Oberfläche und einfachem Formularaufbau.</p>
+              <p data-en="Simple login page with a clean interface and a basic form layout.">Schlichte Anmeldeseite mit klarer Oberfläche und einfachem Formularaufbau.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Eigenes Repository</dd></div>
-              <div><dt>Technik</dt><dd>HTML, CSS</dd></div>
+              <div><dt data-en="Type">Art</dt><dd data-en="Own repository">Eigenes Repository</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>HTML, CSS</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="fork" href="https://github.com/devdanny21/kana-dojo" target="_blank" rel="noopener">
             <div>
               <h3>kana-dojo<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Minimalistische, anpassbare Plattform zum Japanischlernen, inspiriert von Duolingo und Monkeytype.</p>
+              <p data-en="Minimalist, customizable platform for learning Japanese, inspired by Duolingo and Monkeytype.">Minimalistische, anpassbare Plattform zum Japanischlernen, inspiriert von Duolingo und Monkeytype.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Fork</dd></div>
-              <div><dt>Technik</dt><dd>Next.js</dd></div>
+              <div><dt data-en="Type">Art</dt><dd>Fork</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>Next.js</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="fork" href="https://github.com/devdanny21/matcha" target="_blank" rel="noopener">
             <div>
               <h3>matcha<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>E-Mail-Client für das Terminal mit Plugin-System, mehreren Konten und Unterstützung für Rich Content.</p>
+              <p data-en="Terminal email client with a plugin system, multiple accounts and support for rich content.">E-Mail-Client für das Terminal mit Plugin-System, mehreren Konten und Unterstützung für Rich Content.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Fork</dd></div>
-              <div><dt>Technik</dt><dd>Go, Bubble Tea</dd></div>
+              <div><dt data-en="Type">Art</dt><dd>Fork</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>Go, Bubble Tea</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="fork" href="https://github.com/devdanny21/pfcontrol-2" target="_blank" rel="noopener">
             <div>
               <h3>pfcontrol-2<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Open-Source-Plattform für Flugstreifen in Echtzeit, für Fluglotsen und Piloten. Frontend und Backend mit Docker Compose, PostgreSQL und Redis.</p>
+              <p data-en="Open-source platform for real-time flight strips, for air traffic controllers and pilots. Frontend and backend with Docker Compose, PostgreSQL and Redis.">Open-Source-Plattform für Flugstreifen in Echtzeit, für Fluglotsen und Piloten. Frontend und Backend mit Docker Compose, PostgreSQL und Redis.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Fork</dd></div>
-              <div><dt>Technik</dt><dd>Express, Socket.IO, PostgreSQL, Redis, Docker</dd></div>
+              <div><dt data-en="Type">Art</dt><dd>Fork</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>Express, Socket.IO, PostgreSQL, Redis, Docker</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="fork" href="https://github.com/devdanny21/pfwiki" target="_blank" rel="noopener">
             <div>
               <h3>pfwiki<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Wiki-Inhalte zu Lotsen, Piloten, Richtlinien und einer Wissensdatenbank.</p>
+              <p data-en="Wiki content on controllers, pilots, guidelines and a knowledge base.">Wiki-Inhalte zu Lotsen, Piloten, Richtlinien und einer Wissensdatenbank.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Fork</dd></div>
-              <div><dt>Technik</dt><dd>Markdown</dd></div>
+              <div><dt data-en="Type">Art</dt><dd>Fork</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>Markdown</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="fork" href="https://github.com/devdanny21/pfdata" target="_blank" rel="noopener">
             <div>
               <h3>pfdata<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Datensammlung für den Flugsimulator Project Flight auf Roblox: Sektoren, Stationen, Callsigns, Pisten und Wegpunkte als JSON.</p>
+              <p data-en="Data collection for the flight simulator Project Flight on Roblox: sectors, stations, callsigns, runways and waypoints as JSON.">Datensammlung für den Flugsimulator Project Flight auf Roblox: Sektoren, Stationen, Callsigns, Pisten und Wegpunkte als JSON.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Fork</dd></div>
-              <div><dt>Technik</dt><dd>JSON</dd></div>
+              <div><dt data-en="Type">Art</dt><dd>Fork</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>JSON</dd></div>
             </dl>
           </a>
           <a class="row item hov repo" data-kind="fork" href="https://github.com/devdanny21/eren-portfolio" target="_blank" rel="noopener">
             <div>
               <h3>eren-portfolio<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg></h3>
-              <p>Statische Portfolio-Seite in HTML, CSS und JavaScript.</p>
+              <p data-en="Static portfolio page in HTML, CSS and JavaScript.">Statische Portfolio-Seite in HTML, CSS und JavaScript.</p>
             </div>
             <dl class="meta">
-              <div><dt>Art</dt><dd>Fork</dd></div>
-              <div><dt>Technik</dt><dd>HTML, CSS, JavaScript</dd></div>
+              <div><dt data-en="Type">Art</dt><dd>Fork</dd></div>
+              <div><dt data-en="Tech">Technik</dt><dd>HTML, CSS, JavaScript</dd></div>
             </dl>
           </a>
         </div>
@@ -367,65 +372,65 @@
     </section>
 
     <section class="sec" id="werdegang" aria-labelledby="h-werdegang">
-      <h2 id="h-werdegang">Werdegang</h2>
+      <h2 id="h-werdegang" data-en="Career">Werdegang</h2>
       <div class="tl" id="tl">
         <div class="tl-fill" aria-hidden="true"></div>
 
         <article class="row tl-item hov">
-          <span class="tl-when">Aktuell</span>
+          <span class="tl-when" data-en="Current">Aktuell</span>
           <span class="tl-node" aria-hidden="true"></span>
           <div class="tl-body">
-            <h3>Ausbildung zum Fachinformatiker für Systemintegration</h3>
-            <p>Wobcom, Wolfsburg. Ziel ist, die Ausbildung erfolgreich abzuschließen, Grundlagen durch regelmäßiges Fertigstellen zu festigen und weitere Programmiersprachen zu lernen.</p>
-            <p class="kw"><span>Ubuntu Server</span><span>Arch und Kali</span><span>SQL mit Oracle</span><span>Python vertiefen</span></p>
+            <h3 data-en="Apprenticeship as IT specialist for system integration">Ausbildung zum Fachinformatiker für Systemintegration</h3>
+            <p data-en="Wobcom, Wolfsburg. The goal is to complete the apprenticeship successfully, consolidate the basics by finishing things regularly, and learn more programming languages.">Wobcom, Wolfsburg. Ziel ist, die Ausbildung erfolgreich abzuschließen, Grundlagen durch regelmäßiges Fertigstellen zu festigen und weitere Programmiersprachen zu lernen.</p>
+            <p class="kw"><span>Ubuntu Server</span><span data-en="Arch and Kali">Arch und Kali</span><span data-en="SQL with Oracle">SQL mit Oracle</span><span data-en="Deepening Python">Python vertiefen</span></p>
           </div>
         </article>
 
         <article class="row tl-item hov">
-          <span class="tl-when">Seit 2025</span>
+          <span class="tl-when" data-en="Since 2025">Seit 2025</span>
           <span class="tl-node" aria-hidden="true"></span>
           <div class="tl-body">
-            <h3>Roblox-Entwicklung</h3>
-            <p>Eigene Spiele in Luau, zuletzt Don't Get Pushed Off mit Spielerwirtschaft, Fortschritt und Datenspeicherung.</p>
-            <p class="kw"><span>Luau</span><span>Gamepasses</span><span>Robux-Shop</span><span>Rangsystem</span><span>DataStore</span></p>
+            <h3 data-en="Roblox development">Roblox-Entwicklung</h3>
+            <p data-en="My own games in Luau, most recently Don't Get Pushed Off with a player economy, progression and data storage.">Eigene Spiele in Luau, zuletzt Don't Get Pushed Off mit Spielerwirtschaft, Fortschritt und Datenspeicherung.</p>
+            <p class="kw"><span>Luau</span><span>Gamepasses</span><span data-en="Robux shop">Robux-Shop</span><span data-en="Ranking system">Rangsystem</span><span>DataStore</span></p>
           </div>
         </article>
 
         <article class="row tl-item hov">
-          <span class="tl-when">Laufend</span>
+          <span class="tl-when" data-en="Ongoing">Laufend</span>
           <span class="tl-node" aria-hidden="true"></span>
           <div class="tl-body">
-            <h3>Automatisierung und eigene Werkzeuge</h3>
-            <p>Bots und Scraper in Python, teils als Produkt verpackt.</p>
+            <h3 data-en="Automation and custom tools">Automatisierung und eigene Werkzeuge</h3>
+            <p data-en="Bots and scrapers in Python, some of them packaged as a product.">Bots und Scraper in Python, teils als Produkt verpackt.</p>
             <p class="kw"><span>Python</span><span>Flask</span><span>Discord Webhooks</span><span>Render</span></p>
           </div>
         </article>
 
         <article class="row tl-item hov">
-          <span class="tl-when">Auf GitHub</span>
+          <span class="tl-when" data-en="On GitHub">Auf GitHub</span>
           <span class="tl-node" aria-hidden="true"></span>
           <div class="tl-body">
-            <h3>Open Source und Web-Experimente</h3>
-            <p>Forks von PFControl, KanaDojo und Matcha sowie eigene Webseiten wie Dev-Card. Ausgezeichnet mit dem GitHub-Achievement Pull Shark.</p>
-            <p class="kw"><span>Pull Shark</span><span>Forks</span><span>HTML und CSS</span></p>
+            <h3 data-en="Open source and web experiments">Open Source und Web-Experimente</h3>
+            <p data-en="Forks of PFControl, KanaDojo and Matcha as well as my own websites such as Dev-Card. Awarded the GitHub achievement Pull Shark.">Forks von PFControl, KanaDojo und Matcha sowie eigene Webseiten wie Dev-Card. Ausgezeichnet mit dem GitHub-Achievement Pull Shark.</p>
+            <p class="kw"><span>Pull Shark</span><span>Forks</span><span data-en="HTML and CSS">HTML und CSS</span></p>
           </div>
         </article>
       </div>
     </section>
 
     <section class="sec" id="faehigkeiten" aria-labelledby="h-faehigkeiten">
-      <h2 id="h-faehigkeiten">Fähigkeiten</h2>
+      <h2 id="h-faehigkeiten" data-en="Skills">Fähigkeiten</h2>
       <dl class="skills">
-        <div class="row hov rv"><dt>Sprachen</dt><dd><span>Python</span><span>Bash</span><span>PowerShell</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>Luau</span><span></span></dd></div>
-        <div class="row hov rv"><dt>Systeme</dt><dd><span>Linux (Ubuntu, Arch, Kali)</span><span>Windows</span><span>macOS</span><span>Docker</span><span>Grafana</span><span>Raspberry Pi</span></dd></div>
-        <div class="row hov rv"><dt>Werkzeuge</dt><dd><span>Git</span><span>GitHub</span><span>GitLab</span><span>VS Code</span><span>Roblox Studio</span><span>Ollama</span><span>Figma</span><span>After Effects</span></dd></div>
+        <div class="row hov rv"><dt data-en="Languages">Sprachen</dt><dd><span>Python</span><span>Bash</span><span>PowerShell</span><span>MySQL</span><span>HTML</span><span>CSS</span><span>Luau</span><span></span></dd></div>
+        <div class="row hov rv"><dt data-en="Systems">Systeme</dt><dd><span>Linux (Ubuntu, Arch, Kali)</span><span>Windows</span><span>macOS</span><span>Docker</span><span>Grafana</span><span>Raspberry Pi</span></dd></div>
+        <div class="row hov rv"><dt data-en="Tools">Werkzeuge</dt><dd><span>Git</span><span>GitHub</span><span>GitLab</span><span>VS Code</span><span>Roblox Studio</span><span>Ollama</span><span>Figma</span><span>After Effects</span></dd></div>
       </dl>
     </section>
 
     <section class="sec contact" id="kontakt" aria-labelledby="h-kontakt">
-      <h2 id="h-kontakt">Kontakt</h2>
+      <h2 id="h-kontakt" data-en="Contact">Kontakt</h2>
       <div>
-        <p class="rv">Für Fragen zu meinen Projekten, zu Roblox-Entwicklung oder zu Automatisierung erreichst du mich über GitHub oder Discord.</p>
+        <p class="rv" data-en="For questions about my projects, Roblox development or automation, you can reach me via GitHub or Discord.">Für Fragen zu meinen Projekten, zu Roblox-Entwicklung oder zu Automatisierung erreichst du mich über GitHub oder Discord.</p>
         <dl class="channels rv">
           <div class="row hov"><dt>GitHub</dt><dd><a href="https://github.com/devdanny21" target="_blank" rel="noopener">github.com/devdanny21</a></dd></div>
           <div class="row hov"><dt>Discord</dt><dd id="discordName">devdanny21</dd><button class="copy" id="copyBtn" type="button">Kopieren</button></div>
@@ -436,7 +441,7 @@
 
   <footer>
     <span>© 2026 Danny, Wolfsburg</span>
-    <a class="up" href="#top">Nach oben
+    <a class="up" href="#top"><span data-en="Back to top">Nach oben</span>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
     </a>
   </footer>
@@ -661,12 +666,17 @@
       start();
     }
 
+    var STR = {
+      de: { copy: "Kopieren", ok: "Kopiert", sel: "Markiert" },
+      en: { copy: "Copy", ok: "Copied", sel: "Selected" }
+    };
+    var lang = "de";
     var btn = $("#copyBtn"), nameEl = $("#discordName");
     btn.addEventListener("click", function () {
       function done(ok) {
-        btn.textContent = ok ? "Kopiert" : "Markiert";
+        btn.textContent = ok ? STR[lang].ok : STR[lang].sel;
         btn.classList.toggle("ok", ok);
-        setTimeout(function () { btn.textContent = "Kopieren"; btn.classList.remove("ok"); }, 1800);
+        setTimeout(function () { btn.textContent = STR[lang].copy; btn.classList.remove("ok"); }, 1800);
       }
       function select() {
         var r = document.createRange();
@@ -680,6 +690,47 @@
         navigator.clipboard.writeText(nameEl.textContent.trim()).then(function () { done(true); }, select);
       } else { select(); }
     });
+
+    /* Language switch (DE / EN) */
+    var langBtn = $("#langBtn"), navEl = $(".nav"), themeEl = $("#themeBtn");
+    var i18n = $$("[data-en]");
+    i18n.forEach(function (el) { el.setAttribute("data-de", el.textContent); });
+    var ARIA = {
+      de: { nav: "Hauptnavigation", theme: "Farbschema wechseln", lang: "Auf Englisch umschalten" },
+      en: { nav: "Main navigation", theme: "Switch color scheme", lang: "Switch to German" }
+    };
+    function readLang() { try { return localStorage.getItem("lang"); } catch (e) { return null; } }
+    function saveLang(l) { try { localStorage.setItem("lang", l); } catch (e) {} }
+    function initialLang() {
+      var q = null;
+      try { q = new URLSearchParams(window.location.search).get("lang"); } catch (e) {}
+      if (q === "de" || q === "en") return q;
+      var s = readLang();
+      if (s === "de" || s === "en") return s;
+      var nl = (navigator.languages && navigator.languages[0]) || navigator.language || "de";
+      return /^de/i.test(nl) ? "de" : "en";
+    }
+    function setLang(l) {
+      lang = l;
+      root.setAttribute("lang", l);
+      i18n.forEach(function (el) { el.textContent = el.getAttribute("data-" + l); });
+      navEl.setAttribute("aria-label", ARIA[l].nav);
+      themeEl.setAttribute("aria-label", ARIA[l].theme);
+      themeEl.setAttribute("title", ARIA[l].theme);
+      langBtn.setAttribute("aria-label", ARIA[l].lang);
+      langBtn.setAttribute("title", ARIA[l].lang);
+      $$("span[data-l]", langBtn).forEach(function (sp) { sp.classList.toggle("on", sp.getAttribute("data-l") === l); });
+      btn.textContent = STR[l].copy;
+      btn.classList.remove("ok");
+      placeInd();
+      requestTick();
+    }
+    langBtn.addEventListener("click", function () {
+      var next = lang === "de" ? "en" : "de";
+      setLang(next);
+      saveLang(next);
+    });
+    setLang(initialLang());
   })();
 </script>
 

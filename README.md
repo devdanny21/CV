@@ -24,6 +24,7 @@ The whole site is one `index.html` file. There is no framework, no bundler and n
 - CV-style layout: a narrow label column, a wide content column and hairlines instead of cards
 - One accent colour, used only for links, hover states and the primary button
 - Light and dark theme: follows the system setting and can be switched with a toggle that remembers the choice
+- German and English: a DE / EN switch in the header translates the whole page and remembers the choice. Without a saved choice, the browser language decides (German browsers get German, all others English). `?lang=de` or `?lang=en` in the URL forces a language
 - Typography: Archivo for headings, Public Sans for text
 - Fully responsive, from phone width up to wide desktops
 
@@ -90,6 +91,7 @@ Everything lives in `index.html`.
 | Career timeline | the `article.tl-item` elements in `#werdegang` |
 | Skills | the rows inside `dl.skills`; every word is a `<span>` |
 | Contact details | the `#kontakt` section |
+| English texts | the German text is the default content; each translated element has its English text in a `data-en` attribute. To add a text, write it in German and put the English version in `data-en` |
 
 When you add or remove a repository, update the numbers in the three `data-count` attributes of the filter tabs and in the GitHub fact in the hero.
 

@@ -4,9 +4,9 @@
 
 **A fast, single-file portfolio with a CV-style layout, scroll-driven timeline and a mouse-reactive hero.**
 
-![HTML5](https://img.shields.io/badge/HTML5-14171A?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-14171A?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-14171A?style=flat-square&logo=javascript&logoColor=white)
+<p>
+  <img src="https://skillicons.dev/icons?i=html,css,js" alt="HTML5, CSS3, JavaScript" height="40" />
+</p>
 
 </div>
 

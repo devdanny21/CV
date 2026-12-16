@@ -2,7 +2,7 @@
 
 # Danny · Portfolio
 
-**A fast, single-file portfolio with a CV-style layout, scroll-driven timeline and a mouse-reactive hero.**
+**A fast, single-file portfolio on pure black: an intro whose letters assemble in 3D, scroll-driven type, animated skill icons and three 3D models you can rotate.**
 
 <p>
   <img src="https://skillicons.dev/icons?i=html,css,js" alt="HTML5, CSS3, JavaScript" height="40" />
@@ -21,19 +21,22 @@ The whole site is one `index.html` file. There is no framework, no bundler and n
 ## Features
 
 **Design**
-- CV-style layout: a narrow label column, a wide content column and hairlines instead of cards
-- One accent colour, used only for links, hover states and the primary button
-- Light and dark theme: follows the system setting and can be switched with a toggle that remembers the choice
+- All black and monochrome: brightness carries the hierarchy, hairlines instead of cards
 - German and English: a DE / EN switch in the header translates the whole page and remembers the choice. Without a saved choice, the browser language decides (German browsers get German, all others English). `?lang=de` or `?lang=en` in the URL forces a language
-- Typography: Archivo for headings, Public Sans for text
+- Typography: Archivo as a variable font; its width and weight axes react to scrolling and to the cursor
 - Fully responsive, from phone width up to wide desktops
 
 **Motion**
-- Hero name rises letter by letter, followed by staggered fade-ins
-- Dot grid on a `<canvas>` that reacts to the mouse and pauses when off screen
+- Intro: the letters of "Hi, I'm Danny." fly in from different depths and angles and assemble into the name. Scrolling scatters them towards you, and letters near the cursor widen and lift
+- The intro sentence lights up word by word as you scroll; section titles widen from condensed to expanded
+- Three 3D models on `<canvas>` (no library). Drag or use the arrow keys to rotate them; they pause when off screen
+  - A server rack that assembles as it scrolls in: servers slide in one by one and boot, drive and port LEDs flicker, and packets travel along the cables to the switch. Click a server (or press Enter) to pull it out and see its fans, CPUs, RAM and power supply; Escape pushes everything back
+  - The shrinking tile platform from Don't Get Pushed Off, with players falling as the rings drop
+  - The cyber-attack mind map from the open day at BBS II Wolfsburg: pulses run along the branches, a DDoS flood converges, ransomware locks nodes one by one and a phishing hook bobs. Click a branch (or press Enter) to show its five sub-topics
+- Skills as animated line icons that play when the grid flips in and again on hover: the Docker whale stacks its containers, the Pull Shark fin circles, Tux waddles, the Claude spark redraws and the Claude Code creature walks
+- The repository list turns like a drum as its rows scroll into view
 - Magnetic primary button
 - Scroll progress bar and sticky header with scroll-spy navigation
-- Sections and rows reveal on scroll with staggered delays
 - Animated career timeline: the line fills while you scroll and each node pulses when reached
 - Count-up numbers for repositories and player peak
 
@@ -41,6 +44,7 @@ The whole site is one `index.html` file. There is no framework, no bundler and n
 - Spotlight hover on every row that follows the cursor
 - Underlines that draw on hover, arrows that slide in, titles that shift
 - Repository filter (All, Own, Forks) with a sliding indicator and animated list changes
+- Live repository sync: on load the page asks the GitHub API for the public repositories and adds any that are missing, with their GitHub description and language, and updates the counts. If the request fails, the static list stays
 - Copy-to-clipboard button for the Discord name with a text fallback
 
 **Care for users**
@@ -55,16 +59,14 @@ The whole site is one `index.html` file. There is no framework, no bundler and n
 | --- | --- |
 | Markup | Semantic HTML5 |
 | Styling | Plain CSS with custom properties as design tokens |
-| Behaviour | Vanilla JavaScript (`IntersectionObserver`, `ResizeObserver`, `requestAnimationFrame`, Canvas 2D) |
-| Fonts | [Archivo](https://fonts.google.com/specimen/Archivo) and [Public Sans](https://fonts.google.com/specimen/Public+Sans) via Google Fonts |
+| Behaviour | Vanilla JavaScript (`IntersectionObserver`, `ResizeObserver`, `requestAnimationFrame`, Canvas 2D with a small hand-written 3D projection) |
+| Fonts | [Archivo](https://fonts.google.com/specimen/Archivo) (variable width and weight) via Google Fonts |
 
 ## Project structure
 
 ```text
 .
 ├── index.html        the entire site: markup, styles and scripts
-├── docs/
-│   └── preview.png   screenshot used in this README
 └── README.md
 ```
 
@@ -84,18 +86,19 @@ Everything lives in `index.html`.
 
 | What | Where |
 | --- | --- |
-| Colours, easing and fonts | the `:root` block at the top of the `<style>`, plus the two dark-theme blocks below it |
-| Name, role and intro | the `.hero` section |
-| Featured projects | the first two `article.row.item` elements in `#projekte` |
-| GitHub repositories | the `a.repo` elements; set `data-kind="own"` or `data-kind="fork"` |
+| Colours, easing and fonts | the `:root` block at the top of the `<style>` |
+| Greeting and intro sentence | the two `.ln` lines in `h1.name` (split into letters by `splitName`) and `.say` (the sentence that lights up) |
+| Featured projects | the two `article.feature` blocks (platform and mind map) and the `article.row.item` after them in `#projekte` |
+| 3D models | `drawRack`, `drawPlatform` and `drawMind` in the script; `orbit()` handles drag, inertia, keys, hover and click |
+| GitHub repositories | the `a.repo` elements with their hand-written descriptions; set `data-kind="own"` or `data-kind="fork"` |
 | Career timeline | the `article.tl-item` elements in `#werdegang` |
-| Skills | the rows inside `dl.skills`; every word is a `<span>` |
+| Skills | the `li.sk` tiles in the three `.sk-grid` lists; each has an inline SVG icon (class `i-…`) whose parts are animated by the `.go .i-…` rules |
 | Contact details | the `#kontakt` section |
 | English texts | the German text is the default content; each translated element has its English text in a `data-en` attribute. To add a text, write it in German and put the English version in `data-en` |
 
-When you add or remove a repository, update the numbers in the three `data-count` attributes of the filter tabs and in the GitHub fact in the hero.
+When you add or remove a static repository row, update the numbers in the three `data-count` attributes of the filter tabs and in the GitHub fact. Repositories added by the live sync update these counts on their own.
 
-To change the hero background, edit the `step` variable in the canvas script (grid spacing) or the radius value `170` (size of the mouse glow).
+Custom properties drive the scroll and pointer effects: `--p` is set on `.hero` and `.say`, `--s` on each section title, `--r` on each repository row and `--h` on each letter of the greeting.
 
 ## Deploy
 
@@ -112,11 +115,11 @@ Create a project from the repository, leave the build command empty and set the 
 
 ## Browser support
 
-Current versions of Chrome, Edge, Firefox and Safari. The page needs CSS custom properties, `mask-image`, `:focus-visible`, `IntersectionObserver` and Canvas 2D.
+Current versions of Chrome, Edge, Firefox and Safari. The page needs CSS custom properties, `clamp()`, variable fonts, `:focus-visible`, `IntersectionObserver` and Canvas 2D.
 
 ## Credits
 
-- Fonts: Archivo and Public Sans, both licensed under the [SIL Open Font License](https://openfontlicense.org)
+- Font: Archivo, licensed under the [SIL Open Font License](https://openfontlicense.org)
 - Design and code: Danny
 
 ## Contact
